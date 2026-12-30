@@ -1,0 +1,143 @@
+<template>
+  <div class="chatbot_intro_container">
+    <div class="chatbot_intro_options">
+      <p class="intro_options-title">{{ dialog }}</p>
+      <!-- <div class="questions-options">
+        <p
+          class="options"
+          v-for="(text, index) in options"
+          :key="index"
+          @touch="handleQuestionClick(text)"
+          @click="handleQuestionClick(text)"
+        >
+          {{ text }}
+        </p>
+      </div> -->
+    </div>
+    <div class="chatbot-img-wrap">
+      <img :src="robotIcon" alt="小助手" class="chatbot_img" />
+    </div>
+  </div>
+</template>
+<script setup>
+import { ref, onMounted } from 'vue'
+
+//picture
+import robotIcon from '../assets/helper.svg'
+
+const emits = defineEmits(['submitQuestion', 'TypeStatus'])
+const options = ['樓層', '營業時間', '停車']
+const dialog = ref('')
+const defaultQuestion = ref({
+  樓層: '請問品牌在幾樓',
+  營業時間: '請問營業時間',
+  停車: '請問停車資訊'
+})
+
+function handleQuestionClick(question) {
+  const full_text = defaultQuestion.value[question]
+  emits('submitQuestion', full_text)
+}
+
+//打字機效果
+function addWord(sentence) {
+  emits('TypeStatus', true)
+  for (let i = 0; i < sentence.length; i++) {
+    setTimeout(() => {
+      dialog.value += sentence[i]
+      if (i === sentence.length - 1) {
+        emits('TypeStatus', false) //狀態改為"完成打字"
+      }
+    }, 100 * i)
+  }
+}
+onMounted(() => {
+  addWord('你好，我是商場小助手，請問有什麼需要幫忙的嗎？')
+})
+</script>
+<style scoped>
+.chatbot_intro_container {
+  /* display: grid;
+  grid-template-columns: 100%;
+  grid-template-rows: 114px 200px; */
+}
+.chatbot-img-wrap {
+  margin-top: 20px;
+  width: 100%;
+  max-height: 193px;
+  display: flex;
+  justify-content: center;
+}
+.chatbot_img {
+  width: 159px;
+  user-select: none;
+}
+.chatbot_intro_options {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+  margin-left: auto;
+  height: 50px;
+  width: fit-content;
+  border-radius: 16px;
+  border: 1px solid #00000020;
+  position: relative;
+  padding: 0 16px;
+  position: relative;
+  background: white;
+  top: 0px;
+  font-size: 1rem;
+  color: black;
+  line-height: 23px;
+  font-weight: 700;
+  padding-top: 17px;
+  padding-bottom: 17px;
+}
+.chatbot_intro_options::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: calc(50% - 25px);
+  bottom: -50px;
+  border: 25px solid;
+  border-color: transparent transparent #00000020 transparent;
+  transform: rotate(-180deg);
+  box-sizing: border-box;
+}
+.chatbot_intro_options::before {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  left: calc(50% - 25px);
+  bottom: -48px;
+  z-index: 1;
+  border: 25px solid;
+  border-color: transparent transparent white transparent;
+  transform: rotate(-180deg);
+  box-sizing: border-box;
+}
+
+.intro_options-title {
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+
+  /* margin-bottom: 1rem; */
+}
+
+.questions-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  text-align: center;
+}
+.options {
+  background-color: var(--color-background-brown);
+  border-radius: 42px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+</style>

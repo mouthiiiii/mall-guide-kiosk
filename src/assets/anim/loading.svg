@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500" fill="none">
+<circle cx="170" cy="250" r="26" fill="#67D5D9"><animate attributeName="cy" values="250;200;250;250" keyTimes="0;.25;.5;1" dur="1.2s" begin="0.0s" repeatCount="indefinite"/></circle><circle cx="250" cy="250" r="26" fill="#67D5D9"><animate attributeName="cy" values="250;200;250;250" keyTimes="0;.25;.5;1" dur="1.2s" begin="0.2s" repeatCount="indefinite"/></circle><circle cx="330" cy="250" r="26" fill="#67D5D9"><animate attributeName="cy" values="250;200;250;250" keyTimes="0;.25;.5;1" dur="1.2s" begin="0.4s" repeatCount="indefinite"/></circle>
+</svg>
